@@ -13,7 +13,6 @@ Three technical demos that validate research papers with working code examples u
 | **[01 - Context Window Overflow](01-context-overflow-demo/)** | IBM Research: "Solving Context Window Overflow" | 30 min | Memory Pointer Pattern — large data stays outside context |
 | **[02 - MCP Tools Not Responding](02-mcp-timeout-demo/)** | Octopus: "Resilient AI Agents With MCP" | 20 min | 424 errors reproduced, async handleId solution |
 | **[03 - Reasoning Loops](03-reasoning-loops-demo/)** | The Decoder: "Language models can overthink" | 25 min | Duplicate calls blocked via DebounceHook |
-| **[04 - AgentCore Production](04-agentcore-production-demo/)** | All three techniques combined | 45 min | Token-efficient agent on AgentCore with built-in observability |
 
 ---
 
@@ -232,4 +231,4 @@ If you discover a potential security issue in this project, notify AWS/Amazon Se
 
 ## 📄 License
 
-This library is licensed under the MIT-0 License. See the [LICENSE](../LICENSE) file for details.
+This library is licensed under the MIT-0 License. See the [LICENSE](LICENSE) file for details.
