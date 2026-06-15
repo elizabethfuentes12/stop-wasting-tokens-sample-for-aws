@@ -1,0 +1,253 @@
+<mxfile host="app.diagrams.net" agent="Claude Code" version="24.0.0">
+  <diagram name="Token-Efficient Travel Agent" id="token-efficient-travel-agent">
+    <mxGraphModel dx="1800" dy="1100" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Description -->
+        <mxCell id="desc" value="Token-Efficient Travel Agent on Amazon Bedrock AgentCore&lt;div&gt;Three token-saving hooks (MemoryPointerHook, DebounceHook, LimitToolCounts) + async tool pattern + built-in observability&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;fontSize=14;fontStyle=1;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="150" y="20" width="900" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Region -->
+        <mxCell id="region" value="Region" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#00A4A6;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#147EBA;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="150" y="90" width="1050" height="580" as="geometry" />
+        </mxCell>
+
+        <!-- Row 1: AgentCore Runtime + Gateway -->
+
+        <!-- AgentCore Runtime -->
+        <mxCell id="runtime" value="Amazon Bedrock&lt;div&gt;AgentCore Runtime&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#01A88D;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.bedrock;" vertex="1" parent="region">
+          <mxGeometry x="120" y="60" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Hooks annotation box -->
+        <mxCell id="hooks_box" value="&lt;b&gt;Token-Saving Hooks&lt;/b&gt;&lt;div&gt;1. MemoryPointerHook&lt;/div&gt;&lt;div&gt;2. DebounceHook&lt;/div&gt;&lt;div&gt;3. LimitToolCounts&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F3ED;strokeColor=#01A88D;strokeWidth=1;dashed=1;fontSize=11;fontColor=#232F3E;align=left;spacingLeft=8;verticalAlign=middle;" vertex="1" parent="region">
+          <mxGeometry x="60" y="170" width="180" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- AgentCore Gateway -->
+        <mxCell id="gateway" value="Amazon Bedrock&lt;div&gt;AgentCore Gateway&lt;/div&gt;&lt;div&gt;&lt;i&gt;MCP Semantic Routing&lt;/i&gt;&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#01A88D;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.bedrock;" vertex="1" parent="region">
+          <mxGeometry x="370" y="60" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Row 2: Lambda Tools -->
+
+        <!-- Search Lambdas -->
+        <mxCell id="lambda_search" value="AWS Lambda&lt;div&gt;&lt;i&gt;search_flights&lt;/i&gt;&lt;/div&gt;&lt;div&gt;&lt;i&gt;search_hotels&lt;/i&gt;&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;" vertex="1" parent="region">
+          <mxGeometry x="560" y="30" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Booking Lambdas -->
+        <mxCell id="lambda_booking" value="AWS Lambda&lt;div&gt;&lt;i&gt;book_flight&lt;/i&gt;&lt;/div&gt;&lt;div&gt;&lt;i&gt;book_hotel / get_booking&lt;/i&gt;&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;" vertex="1" parent="region">
+          <mxGeometry x="560" y="180" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Async Price Comparison Lambda -->
+        <mxCell id="lambda_start_price" value="AWS Lambda&lt;div&gt;&lt;i&gt;start_price_comparison&lt;/i&gt;&lt;/div&gt;&lt;div&gt;&lt;i&gt;check_price_status&lt;/i&gt;&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;" vertex="1" parent="region">
+          <mxGeometry x="560" y="340" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Async Worker Lambda -->
+        <mxCell id="lambda_worker" value="AWS Lambda&lt;div&gt;&lt;i&gt;price_comparison&lt;/i&gt;&lt;/div&gt;&lt;div&gt;&lt;i&gt;_worker (async)&lt;/i&gt;&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;" vertex="1" parent="region">
+          <mxGeometry x="730" y="340" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Row 3: DynamoDB tables -->
+
+        <!-- DynamoDB Flights + Hotels -->
+        <mxCell id="ddb_search" value="Amazon DynamoDB&lt;div&gt;&lt;i&gt;Flights / Hotels&lt;/i&gt;&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#C925D1;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.dynamodb;" vertex="1" parent="region">
+          <mxGeometry x="850" y="30" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- DynamoDB Bookings -->
+        <mxCell id="ddb_bookings" value="Amazon DynamoDB&lt;div&gt;&lt;i&gt;Bookings&lt;/i&gt;&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#C925D1;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.dynamodb;" vertex="1" parent="region">
+          <mxGeometry x="850" y="180" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- DynamoDB AsyncJobs -->
+        <mxCell id="ddb_jobs" value="Amazon DynamoDB&lt;div&gt;&lt;i&gt;AsyncJobs&lt;/i&gt;&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#C925D1;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.dynamodb;" vertex="1" parent="region">
+          <mxGeometry x="850" y="340" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Supporting services -->
+
+        <!-- Secrets Manager -->
+        <mxCell id="secrets" value="AWS Secrets&lt;div&gt;Manager&lt;/div&gt;&lt;div&gt;&lt;i&gt;OpenAI API Key&lt;/i&gt;&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.secrets_manager;" vertex="1" parent="region">
+          <mxGeometry x="120" y="460" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- CloudWatch -->
+        <mxCell id="cloudwatch" value="Amazon&lt;div&gt;CloudWatch&lt;/div&gt;&lt;div&gt;&lt;i&gt;Traces / Metrics / APM&lt;/i&gt;&lt;/div&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch;" vertex="1" parent="region">
+          <mxGeometry x="370" y="460" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- External: User -->
+        <mxCell id="user" value="User" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#232F3E;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.user;" vertex="1" parent="1">
+          <mxGeometry x="40" y="150" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- EDGES -->
+
+        <!-- User -> Runtime (green: inbound request) -->
+        <mxCell id="e_user_runtime" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;flowAnimation=1;strokeColor=#009900;strokeWidth=2;" edge="1" parent="1" source="user" target="runtime">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Runtime -> Hooks annotation (dashed, teal) -->
+        <mxCell id="e_runtime_hooks" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;flowAnimation=0;strokeColor=#01A88D;strokeWidth=1;dashed=1;endArrow=none;endFill=0;" edge="1" parent="region" source="runtime" target="hooks_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Runtime -> Gateway (teal: internal AgentCore) -->
+        <mxCell id="e_runtime_gateway" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;flowAnimation=1;strokeColor=#01A88D;strokeWidth=2;" edge="1" parent="region" source="runtime" target="gateway">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_runtime_gateway_label" value="MCP" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#01A88D;fontStyle=2;" vertex="1" connectable="0" parent="e_runtime_gateway">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Gateway -> Search Lambdas (orange: tool calls) -->
+        <mxCell id="e_gw_search" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;flowAnimation=1;strokeColor=#FF8000;strokeWidth=2;" edge="1" parent="region" source="gateway" target="lambda_search">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Gateway -> Booking Lambdas -->
+        <mxCell id="e_gw_booking" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;flowAnimation=1;strokeColor=#FF8000;strokeWidth=2;" edge="1" parent="region" source="gateway" target="lambda_booking">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Gateway -> Async Price Lambdas -->
+        <mxCell id="e_gw_price" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;flowAnimation=1;strokeColor=#FF8000;strokeWidth=2;" edge="1" parent="region" source="gateway" target="lambda_start_price">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- start_price -> worker (red: async invocation) -->
+        <mxCell id="e_price_worker" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;flowAnimation=1;strokeColor=#FF0000;strokeWidth=2;flowAnimationDuration=1000;" edge="1" parent="region" source="lambda_start_price" target="lambda_worker">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_price_worker_label" value="async" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#FF0000;fontStyle=2;" vertex="1" connectable="0" parent="e_price_worker">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Search Lambdas -> DDB Search -->
+        <mxCell id="e_search_ddb" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;flowAnimation=1;strokeColor=#FF8000;strokeWidth=2;" edge="1" parent="region" source="lambda_search" target="ddb_search">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Booking Lambdas -> DDB Bookings -->
+        <mxCell id="e_booking_ddb" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;flowAnimation=1;strokeColor=#FF8000;strokeWidth=2;" edge="1" parent="region" source="lambda_booking" target="ddb_bookings">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Async Lambdas -> DDB Jobs -->
+        <mxCell id="e_price_ddb" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;flowAnimation=1;strokeColor=#FF8000;strokeWidth=2;" edge="1" parent="region" source="lambda_start_price" target="ddb_jobs">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="590" y="430" />
+              <mxPoint x="820" y="430" />
+              <mxPoint x="820" y="370" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Worker -> DDB Jobs -->
+        <mxCell id="e_worker_ddb" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;flowAnimation=1;strokeColor=#FF0000;strokeWidth=2;" edge="1" parent="region" source="lambda_worker" target="ddb_jobs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Secrets Manager -> Runtime (blue: credentials) -->
+        <mxCell id="e_secrets_runtime" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;flowAnimation=1;strokeColor=#0066CC;strokeWidth=2;startArrow=none;endArrow=open;endFill=0;" edge="1" parent="region" source="secrets" target="runtime">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="50" y="490" />
+              <mxPoint x="50" y="90" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Runtime -> CloudWatch (blue: observability) -->
+        <mxCell id="e_runtime_cw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;flowAnimation=1;strokeColor=#0066CC;strokeWidth=2;dashed=0;" edge="1" parent="region" source="runtime" target="cloudwatch">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="150" y="310" />
+              <mxPoint x="300" y="310" />
+              <mxPoint x="300" y="490" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_runtime_cw_label" value="OTEL traces" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0066CC;fontStyle=2;" vertex="1" connectable="0" parent="e_runtime_cw">
+          <mxGeometry x="0.3" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Legend -->
+        <mxCell id="legend_title" value="Line Colors" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="150" y="700" width="100" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Green: User request -->
+        <mxCell id="leg1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;flowAnimation=1;strokeColor=#009900;strokeWidth=2;endArrow=none;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="260" y="715" as="sourcePoint" />
+            <mxPoint x="320" y="715" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg1_text" value="User request" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="325" y="702" width="100" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- Teal: AgentCore internal -->
+        <mxCell id="leg2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;flowAnimation=1;strokeColor=#01A88D;strokeWidth=2;endArrow=none;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="440" y="715" as="sourcePoint" />
+            <mxPoint x="500" y="715" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg2_text" value="AgentCore MCP" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="505" y="702" width="110" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- Orange: Tool calls -->
+        <mxCell id="leg3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;flowAnimation=1;strokeColor=#FF8000;strokeWidth=2;endArrow=none;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="625" y="715" as="sourcePoint" />
+            <mxPoint x="685" y="715" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg3_text" value="Tool calls" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="690" y="702" width="80" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- Red: Async -->
+        <mxCell id="leg4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;flowAnimation=1;strokeColor=#FF0000;strokeWidth=2;endArrow=none;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="780" y="715" as="sourcePoint" />
+            <mxPoint x="840" y="715" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg4_text" value="Async invocation" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="845" y="702" width="120" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- Blue: Observability -->
+        <mxCell id="leg5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;flowAnimation=1;strokeColor=#0066CC;strokeWidth=2;endArrow=none;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="975" y="715" as="sourcePoint" />
+            <mxPoint x="1035" y="715" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg5_text" value="Observability / Secrets" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="702" width="150" height="25" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

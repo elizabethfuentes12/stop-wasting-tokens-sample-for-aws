@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+test_env/
+*.egg-info/
+*.egg
+dist/
+build/
+*.whl
+
+# Data
+*.csv
+faiss-db/
+data/
+*.index
+vector_store/
+graph-db/
+
+# Jupyter
+.ipynb_checkpoints/
+*_executed.ipynb
+
+# IDE
+.idea/
+.vscode/
+.kiro/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Credentials
+.env
+.env.*
+
+# Neo4j
+neo4j/
+plugins/
+
+# Logs
+*.log
+
+hotel-faqs-extracted/
+*.pkl
+
+
+test-play/
+05-meta-tooling-demo/
+
+blog-series-times-out/
+# Allow example env templates (never the real .env, which is ignored above)
+!.env.example
+
+# Internal drafts (not part of the public sample)
+blog-es/
+blog-series-times-out/
+.claude/

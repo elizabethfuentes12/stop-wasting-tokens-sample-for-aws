@@ -1,0 +1,146 @@
+[
+  {
+    "name": "search_flights",
+    "description": "Search for available flights between cities. Filter by origin city, destination city, or maximum price. Returns detailed flight information including airline, schedule, aircraft, baggage, and meal service.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "type": "string",
+          "description": "Origin city name (e.g., 'New York', 'Paris')"
+        },
+        "destination": {
+          "type": "string",
+          "description": "Destination city name (e.g., 'Paris', 'Tokyo')"
+        },
+        "max_price": {
+          "type": "integer",
+          "description": "Maximum ticket price in USD"
+        }
+      }
+    }
+  },
+  {
+    "name": "search_hotels",
+    "description": "Search for available hotels in a city or country. Filter by city, country, maximum price per night, or minimum star rating. Returns detailed hotel information including amenities and descriptions.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "city": {
+          "type": "string",
+          "description": "City name (e.g., 'Paris', 'Tokyo')"
+        },
+        "country": {
+          "type": "string",
+          "description": "Country name (e.g., 'France', 'Japan')"
+        },
+        "max_price": {
+          "type": "integer",
+          "description": "Maximum price per night in USD"
+        },
+        "min_stars": {
+          "type": "integer",
+          "description": "Minimum star rating (1-5)"
+        }
+      }
+    }
+  },
+  {
+    "name": "start_price_comparison",
+    "description": "Start an asynchronous price comparison across multiple providers. Returns a job ID immediately. Use check_price_status with the job ID to get results when ready.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "type": "string",
+          "description": "Origin city name"
+        },
+        "destination": {
+          "type": "string",
+          "description": "Destination city name"
+        }
+      },
+      "required": ["origin", "destination"]
+    }
+  },
+  {
+    "name": "check_price_status",
+    "description": "Check the status of an async price comparison job. Returns PROCESSING if still running, or COMPLETED with the comparison results.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "job_id": {
+          "type": "string",
+          "description": "The job ID returned by start_price_comparison"
+        }
+      },
+      "required": ["job_id"]
+    }
+  },
+  {
+    "name": "book_flight",
+    "description": "Book a flight for a passenger. Returns SUCCESS with confirmation number or FAILED with reason.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "flight_id": {
+          "type": "string",
+          "description": "Flight ID from search results (e.g., 'FL-NYC-PAR-001')"
+        },
+        "passenger_name": {
+          "type": "string",
+          "description": "Full name of the passenger"
+        },
+        "passengers": {
+          "type": "integer",
+          "description": "Number of passengers (default: 1)"
+        }
+      },
+      "required": ["flight_id", "passenger_name"]
+    }
+  },
+  {
+    "name": "book_hotel",
+    "description": "Book a hotel room. Returns SUCCESS with confirmation number or FAILED with reason.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "hotel_id": {
+          "type": "string",
+          "description": "Hotel ID from search results (e.g., 'grand-hotel-paris')"
+        },
+        "guest_name": {
+          "type": "string",
+          "description": "Full name of the guest"
+        },
+        "check_in": {
+          "type": "string",
+          "description": "Check-in date (YYYY-MM-DD)"
+        },
+        "check_out": {
+          "type": "string",
+          "description": "Check-out date (YYYY-MM-DD)"
+        },
+        "guests": {
+          "type": "integer",
+          "description": "Number of guests (default: 1)"
+        }
+      },
+      "required": ["hotel_id", "guest_name", "check_in", "check_out"]
+    }
+  },
+  {
+    "name": "get_booking",
+    "description": "Get details of an existing booking by its confirmation ID.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "booking_id": {
+          "type": "string",
+          "description": "Booking confirmation ID (e.g., 'BK-A1B2C3D4')"
+        }
+      },
+      "required": ["booking_id"]
+    }
+  }
+]

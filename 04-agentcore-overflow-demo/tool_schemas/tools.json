@@ -1,0 +1,86 @@
+[
+  {
+    "name": "fetch_application_logs",
+    "description": "Fetch application logs for a given app and store them in DynamoDB SessionStore. Returns a short pointer string — the full log data never enters the LLM context. Always call this first, then pass the pointer and session_id to analysis tools.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "app_name": {
+          "type": "string",
+          "description": "Application name to fetch logs for (e.g. 'payment-service', 'api-gateway')."
+        },
+        "session_id": {
+          "type": "string",
+          "description": "Session identifier used to namespace data in the store. Must be consistent across all tool calls in a session."
+        },
+        "hours": {
+          "type": "integer",
+          "description": "Number of hours of logs to fetch (default 24)."
+        }
+      },
+      "required": ["app_name", "session_id"]
+    }
+  },
+  {
+    "name": "analyze_error_patterns",
+    "description": "Analyze error patterns from logs stored in DynamoDB SessionStore. Reads the full dataset using the pointer — data never enters LLM context. Returns a compact JSON summary.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "pointer": {
+          "type": "string",
+          "description": "Memory pointer returned by fetch_application_logs (e.g. 'logs-api-gateway')."
+        },
+        "session_id": {
+          "type": "string",
+          "description": "Session identifier matching the fetch_application_logs call."
+        },
+        "threshold": {
+          "type": "integer",
+          "description": "Minimum occurrences to flag a pattern as high-frequency (default 10)."
+        }
+      },
+      "required": ["pointer", "session_id"]
+    }
+  },
+  {
+    "name": "detect_latency_anomalies",
+    "description": "Detect latency anomalies from logs stored in DynamoDB SessionStore. Computes p95 latency and flags slow requests. Data never enters LLM context. Returns a compact JSON summary.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "pointer": {
+          "type": "string",
+          "description": "Memory pointer returned by fetch_application_logs (e.g. 'logs-api-gateway')."
+        },
+        "session_id": {
+          "type": "string",
+          "description": "Session identifier matching the fetch_application_logs call."
+        },
+        "percentile": {
+          "type": "integer",
+          "description": "Latency percentile threshold for anomaly detection (default 95)."
+        }
+      },
+      "required": ["pointer", "session_id"]
+    }
+  },
+  {
+    "name": "generate_incident_report",
+    "description": "Generate a structured incident report from error and latency analysis summaries. Both inputs are compact JSON — the raw log data was never in context at any point.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "error_analysis": {
+          "type": "string",
+          "description": "JSON string output from analyze_error_patterns."
+        },
+        "latency_analysis": {
+          "type": "string",
+          "description": "JSON string output from detect_latency_anomalies."
+        }
+      },
+      "required": ["error_analysis", "latency_analysis"]
+    }
+  }
+]
