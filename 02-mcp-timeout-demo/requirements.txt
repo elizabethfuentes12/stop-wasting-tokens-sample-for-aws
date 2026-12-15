@@ -1,3 +1,4 @@
-strands-agents[openai]>=1.27.0
-python-dotenv>=1.0.0
-mcp>=1.9.0
+strands-agents[openai]==1.69.0
+python-dotenv==1.2.4
+mcp==1.30.0
+jupyter==1.1.1
