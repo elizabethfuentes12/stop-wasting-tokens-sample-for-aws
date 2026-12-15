@@ -126,7 +126,7 @@ class DebounceHook(HookProvider):
 
 ### Prerequisites
 
-- [Python 3.9+](https://www.python.org/downloads/) (programming language runtime)
+- [Python 3.10+](https://www.python.org/downloads/) (programming language runtime)
 - OpenAI API key (or Amazon Bedrock, Anthropic, Ollama) — get one at https://platform.openai.com/api-keys
 - `OPENAI_API_KEY` environment variable (a setting that tells your system where to find your API credentials)
 

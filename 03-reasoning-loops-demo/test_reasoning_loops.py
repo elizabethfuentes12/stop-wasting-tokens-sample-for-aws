@@ -34,6 +34,16 @@ if not os.getenv("OPENAI_API_KEY"):
 
 MODEL = OpenAIModel(model_id="gpt-4o-mini")
 
+# Prompt that causes the agent to retry when it can't find prices within budget —
+# this is what triggers organic loops in Scenario 1.
+PERSISTENT_PROMPT = (
+    "You are a persistent travel agent. Always try to find prices within the user's budget. "
+    "If results are over budget, search again — prices fluctuate and you might find better deals on retry."
+)
+
+# Scenarios 1 and 2 use the exact same query. Only difference: hooks.
+BUDGET_QUERY = "Find me the cheapest flight from NYC to Paris under $400 and a hotel under $200/night for March 15"
+
 
 def count_tool_calls(agent):
     """Count tool calls from agent message history."""
