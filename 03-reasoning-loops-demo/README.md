@@ -43,7 +43,7 @@ Four scenarios demonstrate why agents loop and how to stop them:
 
 ### Prerequisites
 
-- Python 3.9+
+- Python 3.10+
 - OpenAI API key
 
 > You can swap to any provider supported by Strands — see [Strands Model Providers](https://strandsagents.com/docs/user-guide/concepts/model-providers/) for configuration.

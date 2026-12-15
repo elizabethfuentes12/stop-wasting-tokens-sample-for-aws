@@ -46,7 +46,7 @@ An AI agent processes application logs to detect errors and anomalies:
 ### Prerequisites
 
 ```bash
-# Python 3.9+
+# Python 3.10+
 python --version
 
 # OpenAI API key
