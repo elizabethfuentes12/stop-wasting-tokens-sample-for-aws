@@ -131,7 +131,7 @@ mcp_client = MCPClient(
     )
 )
 
-agent = Agent(model=OpenAIModel(model_id="gpt-4o-mini"), tools=[mcp_client])
+agent = Agent(model=OpenAIModel(model_id="gpt-6-luna"), tools=[mcp_client])
 ```
 
 ---

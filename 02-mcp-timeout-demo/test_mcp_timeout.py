@@ -28,7 +28,7 @@ if not os.getenv("OPENAI_API_KEY"):
         "2) Run: export OPENAI_API_KEY=your-key"
     )
 
-MODEL = OpenAIModel(model_id="gpt-4o-mini")
+MODEL = OpenAIModel(model_id="gpt-6-luna")
 
 
 def create_mcp_agent():

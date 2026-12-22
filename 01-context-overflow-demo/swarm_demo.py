@@ -41,7 +41,7 @@ if not os.getenv("OPENAI_API_KEY"):
         "2) Run: export OPENAI_API_KEY=your-key"
     )
 
-MODEL = OpenAIModel(model_id="gpt-4o-mini")
+MODEL = OpenAIModel(model_id="gpt-6-luna")
 
 # ─────────────────────────────────────────────────────────────────────────────
 # How to switch the model provider (token counting works the same on all of them).

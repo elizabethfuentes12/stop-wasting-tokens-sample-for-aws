@@ -1,6 +1,6 @@
 # stop-wasting-tokens-sample-for-aws
 
-Three Strands Agents demos (OpenAI `gpt-4o-mini` via `OpenAIModel`) that show why agents waste tokens and how to fix it.
+Three Strands Agents demos (OpenAI `gpt-6-luna` via `OpenAIModel`) that show why agents waste tokens and how to fix it.
 
 ## Structure
 - `01-context-overflow-demo/`: Memory Pointer Pattern (`tools.py`, `test_context_overflow.py`, `quick_test.py`, `swarm_demo.py`, notebooks).

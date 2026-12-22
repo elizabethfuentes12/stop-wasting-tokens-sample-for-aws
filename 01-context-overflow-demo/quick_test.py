@@ -12,7 +12,7 @@ load_dotenv()
 print("Testing Memory Pointer Pattern with agent.state...\n")
 
 agent = Agent(
-    model=OpenAIModel(model_id="gpt-4o-mini"),
+    model=OpenAIModel(model_id="gpt-6-luna"),
     conversation_manager=SlidingWindowConversationManager(window_size=40),
     tools=[fetch_application_logs, analyze_error_patterns]
 )
