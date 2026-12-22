@@ -166,7 +166,7 @@ uv run python test_*.py  # or open test_*.ipynb in your notebook environment
 | Technology | Purpose | Key Capabilities |
 |------------|---------|------------------|
 | **[Strands Agents](https://strandsagents.com)** | AI agent framework | Tool calling, hooks, multi-agent orchestration |
-| **[OpenAI](https://openai.com)** | LLM provider | GPT-4o-mini for agent reasoning |
+| **[OpenAI](https://openai.com)** | LLM provider | gpt-6-luna for agent reasoning |
 | **[MCP](https://modelcontextprotocol.io)** | Tool protocol | Standardized tool communication |
 | **[FastMCP](https://github.com/jlowin/fastmcp)** | MCP server | Easy MCP server creation |
 

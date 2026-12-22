@@ -32,7 +32,7 @@ if not os.getenv("OPENAI_API_KEY"):
         "2) Run: export OPENAI_API_KEY=your-key"
     )
 
-MODEL = OpenAIModel(model_id="gpt-4o-mini")
+MODEL = OpenAIModel(model_id="gpt-6-luna")
 
 # Prompt that causes the agent to retry when it can't find prices within budget —
 # this is what triggers organic loops in Scenario 1.
