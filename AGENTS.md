@@ -9,7 +9,7 @@ Run from inside a demo folder. Copy `.env.example` to `.env` and set `OPENAI_API
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python test_context_overflow.py   # 01 (also quick_test.py, swarm_demo.py)
-.venv/bin/python test_mcp_timeout.py        # 02 (about 35s)
+.venv/bin/python test_mcp_timeout.py        # 02
 .venv/bin/python test_reasoning_loops.py    # 03
 ```
 
