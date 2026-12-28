@@ -20,7 +20,6 @@ There is no lint or build step and no Docker. The `test_*.py` files are live dem
 - Demo 02 must keep `mcp<2` (pinned `mcp==1.30.0`): mcp 2.x removed `mcp.server.FastMCP`, so `mcp_server.py` fails with ImportError.
 - `strands-agents-tools` is deprecated and intentionally absent; do not add it or import `strands_tools`.
 - Each demo pins its own `requirements.txt`; keep the `strands-agents`, `python-dotenv` and `jupyter` pins identical across demos.
-- Each `test_*.ipynb` mirrors its `test_*.py`; change both together.
 - Results quoted in READMEs vary per run because LLM behavior varies.
 - `*/images/generate_chart.py` regenerates the chart PNGs (needs `matplotlib` and `numpy`, not in requirements); root `images/` holds diagrams used by the READMEs.
 
