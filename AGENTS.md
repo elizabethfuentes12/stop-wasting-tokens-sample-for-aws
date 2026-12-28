@@ -4,7 +4,7 @@ Three independent Strands Agents demos (Python 3.10+, `strands-agents[openai]==1
 
 ## Commands
 
-Run from inside a demo folder. Copy `.env.example` to `.env` and set `OPENAI_API_KEY` first (scripts exit with a ValueError without it).
+Run from inside a demo folder. Copy `.env.example` to `.env` and set `OPENAI_API_KEY` first (most scripts exit with a ValueError without it).
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
@@ -21,7 +21,7 @@ There is no lint or build step and no Docker. The `test_*.py` files are live dem
 - `strands-agents-tools` is deprecated and intentionally absent; do not add it or import `strands_tools`.
 - Each demo pins its own `requirements.txt`; keep the `strands-agents`, `python-dotenv` and `jupyter` pins identical across demos.
 - Results quoted in READMEs vary per run because LLM behavior varies.
-- `*/images/generate_chart.py` regenerates the chart PNGs (needs `matplotlib` and `numpy`, not in requirements); root `images/` holds diagrams used by the READMEs.
+- `*/images/generate_chart.py` needs `matplotlib` and `numpy` (not in requirements) and writes the PNG to the current directory; copy it to root `images/`, which the READMEs use.
 
 ## Boundaries
 
